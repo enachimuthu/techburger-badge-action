@@ -46,8 +46,8 @@ sync the diagram and the badge in one run.
 Then reference the committed artifacts in your README:
 
 ```markdown
-[![My tech stack](.github/techburger/techburger-diagram.svg)](https://techburger.app/stacks/my-stack-slug)
-[![TechBurger profile](.github/techburger/techburger-badge.svg)](https://techburger.app/u/my-profile-slug)
+[![My tech stack](.github/techburger/techburger-diagram.svg)](https://thetechburger.com/stacks/my-stack-slug)
+[![TechBurger profile](.github/techburger/techburger-badge.svg)](https://thetechburger.com/u/my-profile-slug)
 ```
 
 ## Inputs
@@ -57,7 +57,7 @@ Then reference the committed artifacts in your README:
 | `stack-slug` | — | Public stack slug; downloads `techburger-diagram.svg` |
 | `user-slug` | — | Public profile slug; downloads `techburger-badge.svg` |
 | `output-dir` | `.github/techburger` | Where artifacts are committed |
-| `base-url` | `https://techburger.app` | Deployment base URL. Must be reachable from GitHub's runners, so `localhost` does not work |
+| `base-url` | `https://thetechburger.com` | Deployment base URL. Must be reachable from GitHub's runners, so `localhost` does not work |
 | `commit-message` | `chore: refresh TechBurger stack artifacts` | Used when artifacts change |
 
 ## Behavior

@@ -24,7 +24,7 @@ inputs:
   base-url:
     description: 'TechBurger deployment base URL (must be reachable from GitHub runners)'
     required: false
-    default: 'https://techburger.app'
+    default: 'https://thetechburger.com'
   commit-message:
     description: 'Commit message used when artifacts change'
     required: false
