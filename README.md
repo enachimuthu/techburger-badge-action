@@ -47,7 +47,7 @@ Then reference the committed artifacts in your README:
 
 ```markdown
 [![My tech stack](.github/techburger/techburger-diagram.svg)](https://thetechburger.com/stacks/my-stack-slug)
-[![TechBurger profile](.github/techburger/techburger-badge.svg)](https://thetechburger.com/u/my-profile-slug)
+[![TechBurger profile](.github/techburger/techburger-badge.svg)](https://thetechburger.com/users/my-profile-slug)
 ```
 
 ## Inputs
@@ -56,6 +56,7 @@ Then reference the committed artifacts in your README:
 |-------|---------|-------|
 | `stack-slug` | — | Public stack slug; downloads `techburger-diagram.svg` |
 | `user-slug` | — | Public profile slug; downloads `techburger-badge.svg` |
+| `badge-style` | `summary` | Profile badge style: `summary` (name, title, counts), `skill` (top 3 skills by composite score) or `compact` (one-line, shields.io-style) |
 | `output-dir` | `.github/techburger` | Where artifacts are committed |
 | `base-url` | `https://thetechburger.com` | Deployment base URL. Must be reachable from GitHub's runners, so `localhost` does not work |
 | `commit-message` | `chore: refresh TechBurger stack artifacts` | Used when artifacts change |

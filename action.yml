@@ -17,6 +17,10 @@ inputs:
     description: 'Public TechBurger profile slug — fetches the profile badge SVG'
     required: false
     default: ''
+  badge-style:
+    description: 'Profile badge style: summary, skill (top skills) or compact (one line)'
+    required: false
+    default: 'summary'
   output-dir:
     description: 'Directory (relative to repo root) where artifacts are committed'
     required: false
@@ -38,9 +42,14 @@ runs:
       env:
         STACK_SLUG: ${{ inputs.stack-slug }}
         USER_SLUG: ${{ inputs.user-slug }}
+        BADGE_STYLE: ${{ inputs.badge-style }}
         OUTPUT_DIR: ${{ inputs.output-dir }}
         BASE_URL: ${{ inputs.base-url }}
       run: |
+        case "$BADGE_STYLE" in
+          summary|skill|compact) ;;
+          *) echo "::error::badge-style must be summary, skill or compact."; exit 1 ;;
+        esac
         if [ -z "$STACK_SLUG" ] && [ -z "$USER_SLUG" ]; then
           echo "::error::Provide at least one of stack-slug or user-slug."
           exit 1
@@ -81,12 +90,13 @@ runs:
       shell: bash
       env:
         USER_SLUG: ${{ inputs.user-slug }}
+        BADGE_STYLE: ${{ inputs.badge-style }}
         OUTPUT_DIR: ${{ inputs.output-dir }}
         BASE_URL: ${{ inputs.base-url }}
       run: |
         mkdir -p "$OUTPUT_DIR"
         curl -fsSL --retry 3 --max-time 60 \
-          "${BASE_URL%/}/api/v1/users/${USER_SLUG}/badge.svg" \
+          "${BASE_URL%/}/api/v1/users/${USER_SLUG}/badge.svg?style=${BADGE_STYLE}" \
           -o "$RUNNER_TEMP/techburger-badge.svg"
         mv "$RUNNER_TEMP/techburger-badge.svg" "$OUTPUT_DIR/techburger-badge.svg"
         echo "Downloaded techburger-badge.svg"
